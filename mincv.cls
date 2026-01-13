@@ -1,16 +1,24 @@
 % mincv.cls: A minimalistic CV class file
-% Author: Gabriel N.
-% Version: 1.0
+% Author: Gabriel Natter
 % License: MIT License
 
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesClass{mincv}[2025/11/21 Minimalistic CV Class]
+% define class version and requirements
+\ProvidesClass{mincv}[2025/01/14 Customizable Minimal CV Class]
 
+% default to sans-serif but allow serif option
+\newif\if@sansfont
+\@sansfonttrue
+\DeclareOption{serif}{\@sansfontfalse}
+\ProcessOptions\relax
+
+% load base article class
 \LoadClass[10pt, a4paper]{article}
 
-% Required packages
+% import required packages for layout and formatting
 \RequirePackage[T1]{fontenc}
 \RequirePackage{geometry}
+\RequirePackage{hyperref}
 \RequirePackage{titlesec}
 \RequirePackage{fontawesome5}
 \RequirePackage{graphicx}
@@ -18,26 +26,43 @@
 \RequirePackage{xcolor}
 \RequirePackage{etoolbox}
 \RequirePackage{enumitem}
-\RequirePackage{hyperref}
-\RequirePackage[scaled=0.9]{helvet}
-\renewcommand{\familydefault}{\sfdefault}
 
-% Color definitions
+% apply helvetica font if sans-serif is enabled
+\if@sansfont
+    \RequirePackage[scaled=0.9]{helvet}
+    \renewcommand{\familydefault}{\sfdefault}
+\fi
+
+% define custom spacing lengths for sections and lists
+\newlength{\cvsectiontop}
+\setlength{\cvsectiontop}{5pt}
+\newlength{\cvsectionbottom}
+\setlength{\cvsectionbottom}{8pt}
+\newlength{\cvlistindent}
+\setlength{\cvlistindent}{1.5cm}
+
+% set default colors
+\definecolor{primarycolor}{HTML}{000000} 
 \definecolor{textgray}{HTML}{3D3D3D}
-\definecolor{primarycolor}{HTML}{00014A} 
 
-% Page layout configuration
+% allow user to override color theme
+\newcommand{\cvtheme}[2]{%
+    \definecolor{primarycolor}{HTML}{#1}
+    \definecolor{textgray}{HTML}{#2}
+}
+
+% configure page margins and remove headers
 \geometry{
   left=0.5in,
   right=0.5in,
-  top=0.5in,
-  bottom=0.5in,
+  top=0.4in,
+  bottom=0.4in,
   noheadfoot
 }
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
 
-% Hyperlink configuration
+% configure pdf metadata and link styles
 \hypersetup{
     colorlinks=true,
     linkcolor=primarycolor,
@@ -45,7 +70,7 @@
     pdftitle={CV},
 }
 
-% Variables for header data
+% initialize internal variables for header data
 \newcommand{\@firstname}{}
 \newcommand{\@lastname}{}
 \newcommand{\@jobtitle}{}
@@ -56,7 +81,7 @@
 \newcommand{\@linkedin}{}
 \newcommand{\@photo}{}
 
-% Commands to set header data
+% expose commands to set user details
 \newcommand{\cvname}[2]{\renewcommand{\@firstname}{#1}\renewcommand{\@lastname}{#2}}
 \newcommand{\cvjob}[1]{\renewcommand{\@jobtitle}{#1}}
 \newcommand{\cvlocation}[1]{\renewcommand{\@location}{#1}}
@@ -66,13 +91,15 @@
 \newcommand{\cvlinkedin}[1]{\renewcommand{\@linkedin}{#1}}
 \newcommand{\cvphoto}[1]{\renewcommand{\@photo}{#1}}
 
-% Header rendering
+% render header layout with optional photo
 \newcommand{\makecvheader}{%
   \begin{center}
-    \begin{minipage}[c]{0.82\textwidth}
-      {\Huge\bfseries\color{textgray}\@firstname\ \color{primarycolor}\@lastname}\\[6pt]
-      \ifdefempty{\@jobtitle}{}{{\Large\color{textgray}\@jobtitle}\\[4pt]}
+    % create text column
+    \begin{minipage}[c]{0.86\textwidth}
+      {\Huge\bfseries\color{textgray}\@firstname\ \color{primarycolor}\@lastname}\\[2pt]
+      \ifdefempty{\@jobtitle}{}{{\Large\color{textgray}\@jobtitle}\\[2pt]}
       {\small\color{textgray}
+       % conditionally render contact details and separators
        \ifdefempty{\@location}{}{\@location \hspace{0.5em}|\hspace{0.5em}}%
        \href{mailto:\@email}{\@email}%
        \ifdefempty{\@phone}{}{\hspace{0.5em}|\hspace{0.5em}\@phone}
@@ -87,26 +114,28 @@
       }
     \end{minipage}%
     \hfill
-    \begin{minipage}[c]{0.15\textwidth}
+    % create photo column if image is provided
+    \begin{minipage}[c]{0.11\textwidth}
       \ifdefempty{\@photo}{}{%
         \includegraphics[width=\linewidth,clip,trim=0 0 0 0]{\@photo}%
-      }
+      }%
     \end{minipage}
   \end{center}
-  \vspace{5pt}
+  \vspace{-5pt}
 }
 
-% Section formatting
+% style section titles with underline and color
 \titleformat{\section}
   {\Large\bfseries\color{primarycolor}\raggedright}
   {}{0em}{}
   [\titlerule]
-\titlespacing{\section}{0pt}{8pt}{6pt}
 
-% List formatting helper
-% rightmargin prevents bullet text from hitting the far right edge
+% apply custom spacing defined earlier
+\titlespacing{\section}{0pt}{\cvsectiontop}{\cvsectionbottom}
+
+% configure tight list spacing and indentation
 \newcommand{\entrybeforelist}{%
-  \begin{itemize}[rightmargin=1.5cm]% 
+  \begin{itemize}[rightmargin=\cvlistindent]% 
     \setlength\itemsep{-0.3em}%
     \setlength\topsep{0pt}%
     \setlength\partopsep{0pt}%
@@ -115,10 +144,10 @@
 
 \newcommand{\entryafterlist}{%
   \end{itemize}%
-  \vspace{6pt}%
+  \vspace{2pt}%
 }
 
-% Short entry environment (Title + Date only)
+% define environment for simple dated entries
 \newenvironment{cventryshort}[2]
 {
   \noindent\textbf{#1} \hfill \textit{#2}%
@@ -128,7 +157,7 @@
   \entryafterlist
 }
 
-% Full entry environment (Title, Org, Date, Location)
+% define environment for detailed job or education entries
 \newenvironment{cventry}[4]
 {
   \noindent\textbf{#1} \hfill \textit{#4}\\
@@ -139,7 +168,7 @@
   \entryafterlist
 }
 
-% Skills environment
+% define container for skill lists
 \newenvironment{cvskills}
 {
   \begin{itemize}
@@ -150,7 +179,7 @@
   \end{itemize}
 }
 
-% Skill item command
+% format individual skill categories
 \newcommand{\cvskill}[2]
 {
   \item \textbf{#1:} #2

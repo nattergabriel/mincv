@@ -1,24 +1,26 @@
-# mincv
+# mincv - Minimalistic LaTeX CV Class
 
-![License](https://img.shields.io/badge/license-MIT-blue.svg)
+A lightweight, customizable LaTeX class for creating clean and modern Curriculum Vitae. Designed for technical professionals who want a no-nonsense, ATS-friendly, and elegant resume.
 
-**mincv** is a minimalistic, single-page LaTeX CV class designed for readability and simplicity. It features a clean two-tone header, automatic handling of missing data fields, and typography optimized for ATS systems.
+![CV Preview](preview.png)
 
-![Preview](preview.png)
+## Features
 
-## Usage
+* **Minimalist Design:** Clean typography and spacing with a focus on content.
+* **Easy Customization:** Change theme colors and fonts via simple commands.
+* **Modular Layout:** Pre-defined environments for experience, projects, and skills.
+* **Icon Support:** Integrated `fontawesome5` for social links.
+* **Automatic Header:** Generates a polished contact header automatically.
 
-1.  Ensure `mincv.cls` is in the same directory as your `.tex` file.
-2.  Load the class and set your details:
+## Quick Start
 
-```latex
-\documentclass{mincv}
+1.  **Clone the repository:**
+    ```bash
+    git clone [https://github.com/yourusername/mincv.git](https://github.com/yourusername/mincv.git)
+    ```
 
-\cvname{Arthur}{Bean}
-% \cvjob{Head Barista \& Specialty Roaster} % Optional: Comment out to hide
-...
+2.  **Edit your details:**
+    Open `main.tex`. All configuration (colors, fonts, data) and content are managed within this file. The code is fully commented to guide you through customization.
 
-\begin{document}
-\makecvheader
-...
-\end{document}
+3.  **Compile:**
+    Build `main.tex` using your preferred LaTeX editor or engine.

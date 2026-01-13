@@ -1,60 +1,80 @@
+% load the custom class
+% add [serif] option for roman fonts (e.g., \documentclass[serif]{mincv})
 \documentclass{mincv}
 
-\cvname{Arthur}{Bean}
-\cvjob{Head Barista \& Specialty Roaster}
-\cvlocation{Seattle, WA}
-\cvemail{arthur.brew@example.com}
-\cvphone{+1 (555) 019-2834}
-\cvgithub{https://github.com/arthurbean123} 
-\cvlinkedin{https://linkedin.com/in/arthurbean123}
-%\cvphoto{profile} 
+% override default colors with hex codes (primary, text)
+% \cvtheme{2E86C1}{2C3E50}
+
+% adjust page margins if necessary
+% \geometry{left=0.6in, right=0.6in, top=0.5in, bottom=0.5in}
+
+% customize spacing lengths defined in class
+% \setlength{\cvsectiontop}{10pt}
+% \setlength{\cvlistindent}{1cm}
+
+% set personal details for the header
+\cvname{Alex}{Developer}
+\cvjob{Senior Full Stack Engineer}
+\cvlocation{San Francisco, CA}
+\cvphone{(555) 123-4567}
+\cvemail{alex.dev@example.com}
+\cvgithub{https://github.com/alexdev}
+\cvlinkedin{https://linkedin.com/in/alexdev}
+
+% set profile photo (optional)
+% ensure the image file exists in the directory
+\cvphoto{example-image}
 
 \begin{document}
 
+% render the header block
 \makecvheader
+
+\section{Summary}
+Experienced software engineer with a focus on scalable web architectures and cloud infrastructure. Proven track record of leading teams and delivering high-performance applications.
 
 \section{Experience}
 
-\begin{cventry}{Lead Roaster \& Barista}{The Grind Lab}{2022 -- Present}{Seattle, WA}
-    \item Oversee roasting operations for a high-volume cafe, processing 500kg+ of green coffee weekly while maintaining strict QC standards using Cropster.
-    \item Established direct trade partnerships with three farms in Huila, Colombia, securing exclusive micro-lots and ensuring 20\% above-market wages for farmers.
+% use cventry for detailed work history (Title, Org, Date, Location)
+\begin{cventry}{Senior Software Engineer}{TechNova Solutions}{Jan 2021 -- Present}{San Francisco, CA}
+    \item led migration from monolithic architecture to microservices using Go and Kubernetes
+    \item reduced api latency by 40% through redis caching strategies
+    \item mentored junior developers and established code review standards
 \end{cventry}
 
-\begin{cventry}{Senior Barista}{Midnight Espresso Bar}{2019 -- 2022}{Portland, OR}
-    \item Managed opening procedures for a fast-paced downtown location, serving 300+ customers daily with an average ticket time of under 3 minutes.
-    \item Redesigned the bar workflow to optimize ergonomics, resulting in a 15\% increase in peak-hour efficiency.
+\begin{cventry}{Software Developer}{StartUp Inc.}{Jun 2018 -- Dec 2020}{Austin, TX}
+    \item developed full-stack features for a high-traffic e-commerce platform using React and Node.js
+    \item implemented ci/cd pipelines reducing deployment time from 1 hour to 10 minutes
+    \item collaborated with product managers to define roadmap and feature requirements
 \end{cventry}
 
 \section{Projects}
 
-\begin{cventryshort}{Pop-Up: "The Zero Waste Cafe"}{Summer 2023}
-    \item Launched a temporary weekend pop-up focused on zero-waste practices, utilizing compostable cups and a coffee-husk recycling program.
-    \item Generated \$15,000 in revenue over 8 weekends and was featured in "Seattle Coffee Culture".
+% use cventryshort for projects or less detailed entries (Title, Date)
+\begin{cventryshort}{Open Source Contributor}{2019 -- Present}
+    \item maintainer for 'react-fast-form', a lightweight form library with 1k+ stars
+    \item contributed performance patches to core node.js repositories
 \end{cventryshort}
 
-\begin{cventryshort}{Regional Aeropress Championship}{2021}
-    \item Secured 2nd place against 40 competitors with a custom immersion brewing recipe utilizing a rare Geisha varietal.
+\begin{cventryshort}{Personal Home Lab}{2020}
+    \item configured self-hosted media server and dns ad-blocking network
+    \item automated backups using ansible and custom bash scripts
 \end{cventryshort}
 
 \section{Education}
 
-\begin{cventry}{B.A. Hospitality Management}{University of Oregon}{2015 -- 2019}{Eugene, OR}
-    \item \textbf{Thesis:} "Sustainable Supply Chains in the Global Coffee Industry"
-    \item \textbf{Coursework:} Operations Management, Financial Accounting, Business Ethics.
+\begin{cventry}{B.S. Computer Science}{University of Technology}{2014 -- 2018}{Boston, MA}
+    \item graduated magna cum laude
+    \item specialization in distributed systems
 \end{cventry}
 
-\begin{cventryshort}{SCA Diploma in Coffee Skills}{2020}
-    \item Specialty Coffee Association (Score: 98/100)
-    \item Modules: Sensory Skills (Professional), Green Coffee, Brewing, and Roasting.
-\end{cventryshort}
+\section{Technical Skills}
 
-\section{Skills}
-
+% use cvskills environment for list-based skill sets
 \begin{cvskills}
-    \cvskill{Brewing}{Espresso profiling, Pour-over (V60, Kalita), Syphon, Cold Brew}
-    \cvskill{Roasting}{Cropster, Green Grading, Sample Roasting, Profile Design}
-    \cvskill{Software}{Square POS, Excel (Inventory modeling), Python (Basic data analysis)}
-    \cvskill{Languages}{English (Native), Spanish (Professional working proficiency)}
+    \cvskill{Languages}{Go, Python, TypeScript, SQL, Bash}
+    \cvskill{Frameworks}{React, Next.js, Gin, Django, Terraform}
+    \cvskill{Tools}{Docker, Kubernetes, AWS, Git, Jenkins, Linux}
 \end{cvskills}
 
 \end{document}
