@@ -36,8 +36,9 @@ Experienced software engineer with a focus on scalable web architectures and clo
 
 \section{Experience}
 
-% use cvcompany to group several roles at one organization (Org, Location)
-% each cvrole takes (Title, Date); its bullet list is optional
+% use cvcompany for work history (Org, Location) with one cvrole per position (Title, Date)
+% several roles at one organization are grouped under it; a role's bullet list is optional
+% tip: use cvcompany for every job, even with a single role, so the section reads consistently
 \begin{cvcompany}{TechNova Solutions}{San Francisco, CA}
     \begin{cvrole}{Senior Software Engineer}{Jan 2023 -- Present}
         \item led migration from monolithic architecture to microservices using Go and Kubernetes
@@ -48,12 +49,13 @@ Experienced software engineer with a focus on scalable web architectures and clo
     \end{cvrole}
 \end{cvcompany}
 
-% use cventry for detailed work history (Title, Org, Date, Location)
-\begin{cventry}{Software Developer}{StartUp Inc.}{Jun 2018 -- Dec 2020}{Austin, TX}
-    \item developed full-stack features for a high-traffic e-commerce platform using React and Node.js
-    \item implemented ci/cd pipelines reducing deployment time from 1 hour to 10 minutes
-    \item collaborated with product managers to define roadmap and feature requirements
-\end{cventry}
+\begin{cvcompany}{StartUp Inc.}{Austin, TX}
+    \begin{cvrole}{Software Developer}{Jun 2018 -- Dec 2020}
+        \item developed full-stack features for a high-traffic e-commerce platform using React and Node.js
+        \item implemented ci/cd pipelines reducing deployment time from 1 hour to 10 minutes
+        \item collaborated with product managers to define roadmap and feature requirements
+    \end{cvrole}
+\end{cvcompany}
 
 \section{Projects}
 
@@ -70,6 +72,7 @@ Experienced software engineer with a focus on scalable web architectures and clo
 
 \section{Education}
 
+% use cventry for title-first entries such as degrees (Title, Org, Date, Location)
 \begin{cventry}{B.S. Computer Science}{University of Technology}{2014 -- 2018}{Boston, MA}
     \item graduated magna cum laude
     \item specialization in distributed systems
