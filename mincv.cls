@@ -185,9 +185,11 @@
 % define environment for grouping several roles at one organization
 % (Organization, Location); fill it with cvrole environments
 \newif\if@cvlastrolelist
+\newif\if@cvfirstrole
 \newenvironment{cvcompany}[2]
 {
   \global\@cvlastrolelistfalse
+  \global\@cvfirstroletrue
   \noindent\textbf{#1} \hfill \textit{#2}\par\nopagebreak
 }
 {
@@ -203,8 +205,15 @@
 % the bullet list is optional: leave the body empty to list only the title
 \NewDocumentEnvironment{cvrole}{m m +b}
 {%
-  % separate from the previous role's bullets; titles without bullets stay together
-  \if@cvlastrolelist\vspace{\dimexpr\cvrolespace-\cvlisttop\relax}\fi
+  % keep the same gap between all roles, whether or not the previous one had bullets
+  \if@cvfirstrole\else
+    \if@cvlastrolelist
+      \vspace{\dimexpr\cvrolespace-\cvlisttop\relax}%
+    \else
+      \vspace{\cvrolespace}%
+    \fi
+  \fi
+  \global\@cvfirstrolefalse
   {\noindent\color{textgray}\hspace*{\cvroleindent}#1 \hfill \textit{#2}}%
   \ifblank{#3}
     {\par\global\@cvlastrolelistfalse}
