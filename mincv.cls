@@ -37,7 +37,7 @@
 \newlength{\cvsectiontop}
 \setlength{\cvsectiontop}{5pt}
 \newlength{\cvsectionbottom}
-\setlength{\cvsectionbottom}{8pt}
+\setlength{\cvsectionbottom}{6pt}
 \newlength{\cvlistindent}
 \setlength{\cvlistindent}{1.5cm}
 \newlength{\cvroleindent}
@@ -47,7 +47,7 @@
 \setlength{\cvlisttop}{3pt}
 % extra space after an entry, before the next one
 \newlength{\cventryspace}
-\setlength{\cventryspace}{10pt}
+\setlength{\cventryspace}{8pt}
 % extra space between roles within one cvcompany
 \newlength{\cvrolespace}
 \setlength{\cvrolespace}{6pt}
@@ -155,10 +155,11 @@
   \begin{itemize}[rightmargin=\cvlistindent,topsep=\cvlisttop,partopsep=0pt,itemsep=-0.3em,#1]%
 }
 
-% the list already ends with \cvlisttop, so only add the difference
+% \addvspace merges with the list's end space and a following section's top space
+% instead of stacking on them
 \newcommand{\entryafterlist}{%
   \end{itemize}%
-  \vspace{\dimexpr\cventryspace-\cvlisttop\relax}%
+  \addvspace{\cventryspace}%
 }
 
 % define environment for simple dated entries
@@ -184,21 +185,14 @@
 
 % define environment for grouping several roles at one organization
 % (Organization, Location); fill it with cvrole environments
-\newif\if@cvlastrolelist
 \newif\if@cvfirstrole
 \newenvironment{cvcompany}[2]
 {
-  \global\@cvlastrolelistfalse
   \global\@cvfirstroletrue
   \noindent\textbf{#1} \hfill \textit{#2}\par\nopagebreak
 }
 {
-  % a list already ends with \cvlisttop, a role without bullets does not
-  \if@cvlastrolelist
-    \vspace{\dimexpr\cventryspace-\cvlisttop\relax}%
-  \else
-    \vspace{\cventryspace}%
-  \fi
+  \addvspace{\cventryspace}%
 }
 
 % define a single role inside cvcompany (Title, Date)
@@ -206,22 +200,15 @@
 \NewDocumentEnvironment{cvrole}{m m +b}
 {%
   % keep the same gap between all roles, whether or not the previous one had bullets
-  \if@cvfirstrole\else
-    \if@cvlastrolelist
-      \vspace{\dimexpr\cvrolespace-\cvlisttop\relax}%
-    \else
-      \vspace{\cvrolespace}%
-    \fi
-  \fi
+  \if@cvfirstrole\else\addvspace{\cvrolespace}\fi
   \global\@cvfirstrolefalse
   {\noindent\color{textgray}\hspace*{\cvroleindent}#1 \hfill \textit{#2}}%
   \ifblank{#3}
-    {\par\global\@cvlastrolelistfalse}
+    {\par}
     {%
       \entrybeforelist[leftmargin=\dimexpr\leftmargini+\cvroleindent\relax]
         #3
       \end{itemize}%
-      \global\@cvlastrolelisttrue
     }%
 }
 {}
