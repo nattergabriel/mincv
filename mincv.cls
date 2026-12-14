@@ -111,7 +111,7 @@
   \begin{center}
     % create text column
     \begin{minipage}[c]{0.86\textwidth}
-      {\Huge\bfseries\color{textgray}\@firstname\ \color{primarycolor}\@lastname}\\[2pt]
+      {\Huge\bfseries\color{primarycolor}\@firstname\ \@lastname}\\[2pt]
       \ifdefempty{\@jobtitle}{}{{\Large\color{textgray}\@jobtitle}\\[2pt]}
       {\small\color{textgray}
        % conditionally render contact details and separators
