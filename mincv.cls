@@ -41,7 +41,7 @@
 \newlength{\cvlistindent}
 \setlength{\cvlistindent}{1.5cm}
 \newlength{\cvroleindent}
-\setlength{\cvroleindent}{1em}
+\setlength{\cvroleindent}{0pt}
 
 % set default colors
 \definecolor{primarycolor}{HTML}{000000} 
