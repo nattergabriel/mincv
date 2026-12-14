@@ -11,6 +11,7 @@
 % customize spacing lengths defined in class
 % \setlength{\cvsectiontop}{10pt}
 % \setlength{\cvlistindent}{1cm}
+% \setlength{\cvroleindent}{0pt} % roles inside cvcompany are indented by default
 
 % set personal details for the header
 \cvname{Alex}{Developer}
@@ -35,13 +36,19 @@ Experienced software engineer with a focus on scalable web architectures and clo
 
 \section{Experience}
 
-% use cventry for detailed work history (Title, Org, Date, Location)
-\begin{cventry}{Senior Software Engineer}{TechNova Solutions}{Jan 2021 -- Present}{San Francisco, CA}
-    \item led migration from monolithic architecture to microservices using Go and Kubernetes
-    \item reduced api latency by 40% through redis caching strategies
-    \item mentored junior developers and established code review standards
-\end{cventry}
+% use cvcompany to group several roles at one organization (Org, Location)
+% each cvrole takes (Title, Date); its bullet list is optional
+\begin{cvcompany}{TechNova Solutions}{San Francisco, CA}
+    \begin{cvrole}{Senior Software Engineer}{Jan 2023 -- Present}
+        \item led migration from monolithic architecture to microservices using Go and Kubernetes
+        \item mentored junior developers and established code review standards
+    \end{cvrole}
+    \begin{cvrole}{Software Engineer}{Jan 2021 -- Dec 2022}
+        \item reduced api latency by 40\% through redis caching strategies
+    \end{cvrole}
+\end{cvcompany}
 
+% use cventry for detailed work history (Title, Org, Date, Location)
 \begin{cventry}{Software Developer}{StartUp Inc.}{Jun 2018 -- Dec 2020}{Austin, TX}
     \item developed full-stack features for a high-traffic e-commerce platform using React and Node.js
     \item implemented ci/cd pipelines reducing deployment time from 1 hour to 10 minutes

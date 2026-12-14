@@ -40,6 +40,8 @@
 \setlength{\cvsectionbottom}{8pt}
 \newlength{\cvlistindent}
 \setlength{\cvlistindent}{1.5cm}
+\newlength{\cvroleindent}
+\setlength{\cvroleindent}{1em}
 
 % set default colors
 \definecolor{primarycolor}{HTML}{000000} 
@@ -134,8 +136,9 @@
 \titlespacing{\section}{0pt}{\cvsectiontop}{\cvsectionbottom}
 
 % configure tight list spacing and indentation
-\newcommand{\entrybeforelist}{%
-  \begin{itemize}[rightmargin=\cvlistindent]% 
+% (optional argument passes extra enumitem keys)
+\newcommand{\entrybeforelist}[1][]{%
+  \begin{itemize}[rightmargin=\cvlistindent,#1]%
     \setlength\itemsep{-0.3em}%
     \setlength\topsep{0pt}%
     \setlength\partopsep{0pt}%
@@ -167,6 +170,35 @@
 {
   \entryafterlist
 }
+
+% define environment for grouping several roles at one organization
+% (Organization, Location); fill it with cvrole environments
+\newif\if@cvlastroleempty
+\newenvironment{cvcompany}[2]
+{
+  \global\@cvlastroleemptyfalse
+  \noindent\textbf{#1} \hfill \textit{#2}\par\nopagebreak
+}
+{
+  % match the spacing of a list ending when the last role had no bullets
+  \if@cvlastroleempty\vspace{\topsep}\vspace{2pt}\fi
+}
+
+% define a single role inside cvcompany (Title, Date)
+% the bullet list is optional: leave the body empty to list only the title
+\NewDocumentEnvironment{cvrole}{m m +b}
+{%
+  {\noindent\color{textgray}\hspace*{\cvroleindent}#1 \hfill \textit{#2}}%
+  \ifblank{#3}
+    {\par\global\@cvlastroleemptytrue}
+    {%
+      \global\@cvlastroleemptyfalse
+      \entrybeforelist[leftmargin=\dimexpr\leftmargini+\cvroleindent\relax]
+        #3
+      \entryafterlist
+    }%
+}
+{}
 
 % define container for skill lists
 \newenvironment{cvskills}
