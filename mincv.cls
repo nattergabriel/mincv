@@ -40,6 +40,17 @@
 \setlength{\cvsectionbottom}{8pt}
 \newlength{\cvlistindent}
 \setlength{\cvlistindent}{1.5cm}
+\newlength{\cvroleindent}
+\setlength{\cvroleindent}{0pt}
+% extra space between an entry's title and its bullets
+\newlength{\cvlisttop}
+\setlength{\cvlisttop}{3pt}
+% extra space after an entry, before the next one
+\newlength{\cventryspace}
+\setlength{\cventryspace}{10pt}
+% extra space between roles within one cvcompany
+\newlength{\cvrolespace}
+\setlength{\cvrolespace}{6pt}
 
 % set default colors
 \definecolor{primarycolor}{HTML}{000000} 
@@ -134,17 +145,16 @@
 \titlespacing{\section}{0pt}{\cvsectiontop}{\cvsectionbottom}
 
 % configure tight list spacing and indentation
-\newcommand{\entrybeforelist}{%
-  \begin{itemize}[rightmargin=\cvlistindent]% 
-    \setlength\itemsep{-0.3em}%
-    \setlength\topsep{0pt}%
-    \setlength\partopsep{0pt}%
-    \setlength\parsep{0pt}%
+% (optional argument passes extra enumitem keys)
+% spacing goes through the list options: lengths set after \begin{itemize} come too late
+\newcommand{\entrybeforelist}[1][]{%
+  \begin{itemize}[rightmargin=\cvlistindent,topsep=\cvlisttop,partopsep=0pt,itemsep=-0.3em,#1]%
 }
 
+% the list already ends with \cvlisttop, so only add the difference
 \newcommand{\entryafterlist}{%
   \end{itemize}%
-  \vspace{2pt}%
+  \vspace{\dimexpr\cventryspace-\cvlisttop\relax}%
 }
 
 % define environment for simple dated entries
@@ -167,6 +177,41 @@
 {
   \entryafterlist
 }
+
+% define environment for grouping several roles at one organization
+% (Organization, Location); fill it with cvrole environments
+\newif\if@cvlastrolelist
+\newenvironment{cvcompany}[2]
+{
+  \global\@cvlastrolelistfalse
+  \noindent\textbf{#1} \hfill \textit{#2}\par\nopagebreak
+}
+{
+  % a list already ends with \cvlisttop, a role without bullets does not
+  \if@cvlastrolelist
+    \vspace{\dimexpr\cventryspace-\cvlisttop\relax}%
+  \else
+    \vspace{\cventryspace}%
+  \fi
+}
+
+% define a single role inside cvcompany (Title, Date)
+% the bullet list is optional: leave the body empty to list only the title
+\NewDocumentEnvironment{cvrole}{m m +b}
+{%
+  % separate from the previous role's bullets; titles without bullets stay together
+  \if@cvlastrolelist\vspace{\dimexpr\cvrolespace-\cvlisttop\relax}\fi
+  {\noindent\color{textgray}\hspace*{\cvroleindent}#1 \hfill \textit{#2}}%
+  \ifblank{#3}
+    {\par\global\@cvlastrolelistfalse}
+    {%
+      \entrybeforelist[leftmargin=\dimexpr\leftmargini+\cvroleindent\relax]
+        #3
+      \end{itemize}%
+      \global\@cvlastrolelisttrue
+    }%
+}
+{}
 
 % define container for skill lists
 \newenvironment{cvskills}

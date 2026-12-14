@@ -9,6 +9,7 @@ A lightweight, customizable LaTeX class for creating clean and modern Curriculum
 * **Minimalist Design:** Clean typography and spacing with a focus on content.
 * **Easy Customization:** Change theme colors and fonts via simple commands.
 * **Modular Layout:** Pre-defined environments for experience, projects, and skills.
+* **Grouped Roles:** List several positions at the same company under one heading, LinkedIn style.
 * **Icon Support:** Integrated `fontawesome5` for social links.
 * **Automatic Header:** Generates a polished contact header automatically.
 
