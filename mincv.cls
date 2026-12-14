@@ -55,12 +55,16 @@
 % set default colors
 \definecolor{primarycolor}{HTML}{000000} 
 \definecolor{textgray}{HTML}{3D3D3D}
+\definecolor{urlcolor}{HTML}{1A5FB4}
 
 % allow user to override color theme
 \newcommand{\cvtheme}[2]{%
     \definecolor{primarycolor}{HTML}{#1}
     \definecolor{textgray}{HTML}{#2}
 }
+
+% allow user to override the link color
+\newcommand{\cvurlcolor}[1]{\definecolor{urlcolor}{HTML}{#1}}
 
 % configure page margins and remove headers
 \geometry{
@@ -77,7 +81,7 @@
 \hypersetup{
     colorlinks=true,
     linkcolor=primarycolor,
-    urlcolor=textgray,
+    urlcolor=urlcolor,
     pdftitle={CV},
 }
 
@@ -117,10 +121,10 @@
       }\\[2pt]
       {\small
         \ifdefempty{\@github}{}{%
-            \faGithub\ \href{\@github}{GitHub}\hspace{1em}%
+            \href{\@github}{\faGithub\ GitHub}\hspace{1em}%
         }%
         \ifdefempty{\@linkedin}{}{%
-            \faLinkedin\ \href{\@linkedin}{LinkedIn}%
+            \href{\@linkedin}{\faLinkedin\ LinkedIn}%
         }%
       }
     \end{minipage}%
